@@ -1,0 +1,118 @@
+/* ============================================================================
+ * YOUTUBE X — THEME DESIGN TOKENS (css/themes.css)
+ * ============================================================================
+ * Four selectable themes powered purely by CSS Custom Properties:
+ *   1. midnight-oled (Default)
+ *   2. classic-light
+ *   3. cinematic-crimson
+ *   4. arctic-blue
+ * ============================================================================ */
+
+:root,
+[data-theme="midnight-oled"] {
+  --bg-app: #030305;
+  --bg-surface: #0d0d12;
+  --bg-elevated: #16161e;
+  --bg-elevated-hover: #20202b;
+  --bg-glass: rgba(10, 10, 15, 0.82);
+  --bg-input: #111118;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f6f6f8;
+  --text-secondary: #a1a1ad;
+  --text-muted: #727280;
+
+  --accent: #ff1f3d;
+  --accent-hover: #ff3b56;
+  --accent-soft: rgba(255, 31, 61, 0.14);
+  --ambient-glow: rgba(255, 31, 61, 0.18);
+  --focus-accent: #6366f1;
+  --focus-soft: rgba(99, 102, 241, 0.16);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="classic-light"] {
+  --bg-app: #f5f6fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef0f6;
+  --bg-elevated-hover: #e2e5ef;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-input: #f1f3f8;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.1);
+  --ambient-glow: rgba(225, 29, 72, 0.12);
+  --focus-accent: #4f46e5;
+  --focus-soft: rgba(79, 70, 229, 0.12);
+
+  --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 22px 54px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="cinematic-crimson"] {
+  --bg-app: #090406;
+  --bg-surface: #13090d;
+  --bg-elevated: #1e0f15;
+  --bg-elevated-hover: #2b151e;
+  --bg-glass: rgba(16, 7, 11, 0.84);
+  --bg-input: #170b10;
+
+  --border-subtle: rgba(255, 190, 200, 0.09);
+  --border-strong: rgba(255, 190, 200, 0.18);
+
+  --text-primary: #fdf2f4;
+  --text-secondary: #c9a8b1;
+  --text-muted: #8f6d77;
+
+  --accent: #ff2e4c;
+  --accent-hover: #ff4d67;
+  --accent-soft: rgba(255, 46, 76, 0.18);
+  --ambient-glow: rgba(255, 46, 76, 0.25);
+  --focus-accent: #f59e0b;
+  --focus-soft: rgba(245, 158, 11, 0.16);
+
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 26px 68px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="arctic-blue"] {
+  --bg-app: #040911;
+  --bg-surface: #0b1320;
+  --bg-elevated: #121e31;
+  --bg-elevated-hover: #1a2a42;
+  --bg-glass: rgba(8, 15, 26, 0.84);
+  --bg-input: #0e1828;
+
+  --border-subtle: rgba(148, 197, 255, 0.1);
+  --border-strong: rgba(148, 197, 255, 0.2);
+
+  --text-primary: #f0f6ff;
+  --text-secondary: #9bb1cc;
+  --text-muted: #647b99;
+
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --ambient-glow: rgba(56, 189, 248, 0.22);
+  --focus-accent: #818cf8;
+  --focus-soft: rgba(129, 140, 248, 0.16);
+
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 26px 68px rgba(0, 0, 0, 0.78);
+}

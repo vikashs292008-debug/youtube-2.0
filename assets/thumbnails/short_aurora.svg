@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="bg_short_aurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#022c22"/><stop offset="100%" stop-color="#030305"/></linearGradient>
+    <radialGradient id="gl_short_aurora" cx="0.78" cy="0.38" r="0.6"><stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg_short_aurora)"/>
+  <rect width="720" height="1280" fill="url(#gl_short_aurora)"/>
+  <circle cx="547" cy="537" r="172" fill="none" stroke="#34d399" stroke-width="3" stroke-opacity="0.35"/>
+  <rect x="64" y="332" width="210" height="36" rx="18" fill="#34d399" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="169" y="356" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#34d399">NATURE SHORT</text>
+  <text x="64" y="563" font-family="Inter,sans-serif" font-size="44" font-weight="800" fill="#ffffff">Iceland Aurora Borealis</text>
+  <text x="64" y="627" font-family="Inter,sans-serif" font-size="44" font-weight="800" fill="#cbd5e1">Pass</text>
+  <rect x="64" y="659" width="88" height="6" rx="3" fill="#34d399"/>
+</svg>

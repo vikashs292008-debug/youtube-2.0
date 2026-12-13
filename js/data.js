@@ -1,0 +1,1045 @@
+/**
+ * ============================================================================
+ * YOUTUBE X — VERIFIED CURATED MEDIA CATALOG (js/data.js)
+ * ============================================================================
+ * Every video entry uses verified Public Domain (NASA / BLM / NOAA) or
+ * Creative Commons / GPLv3 (Blender Open Movies / Wikimedia Commons) media.
+ *
+ * Includes 3 local MP4 clips in assets/videos/ for reliable offline classroom
+ * demonstrations, plus verified remote HD/4K streams with exact native labels.
+ * Views, likes, and starter comments are clearly marked as demonstration metrics.
+ * ============================================================================
+ */
+
+window.YTX_DATA = (() => {
+  'use strict';
+
+  const CATEGORIES = [
+    'All',
+    'Science & Space',
+    'Travel & Nature',
+    'Cinematic Films',
+    'Programming & Education',
+    'Technology',
+    'Gaming',
+    'Music & Entertainment'
+  ];
+
+  const CHANNELS = {
+    'ch-nasa': { id: 'ch-nasa', name: 'NASA Media Archive', avatar: 'assets/avatars/ch_nasa.svg', subscribersText: '12.4M (Demo)', verified: true },
+    'ch-blender': { id: 'ch-blender', name: 'Blender Foundation', avatar: 'assets/avatars/ch_blender.svg', subscribersText: '1.9M (Demo)', verified: true },
+    'ch-mit': { id: 'ch-mit', name: 'CS & Math Commons', avatar: 'assets/avatars/ch_mit.svg', subscribersText: '840K (Demo)', verified: true },
+    'ch-science': { id: 'ch-science', name: 'Open Science Lab', avatar: 'assets/avatars/ch_science.svg', subscribersText: '1.1M (Demo)', verified: true },
+    'ch-nature': { id: 'ch-nature', name: 'Earth & Wildlife CC', avatar: 'assets/avatars/ch_nature.svg', subscribersText: '960K (Demo)', verified: true },
+    'ch-travel': { id: 'ch-travel', name: 'Horizon Travel Films', avatar: 'assets/avatars/ch_travel.svg', subscribersText: '620K (Demo)', verified: true },
+    'ch-music': { id: 'ch-music', name: 'Open Sound Stage', avatar: 'assets/avatars/ch_music.svg', subscribersText: '430K (Demo)', verified: false },
+    'ch-gaming': { id: 'ch-gaming', name: 'Open Source Arcade', avatar: 'assets/avatars/ch_gaming.svg', subscribersText: '510K (Demo)', verified: true }
+  };
+
+  function makeAssistant(summary, keyPoints, terms, qaPairs, quiz, flashcards) {
+    return { summary, keyPoints, terms, qaPairs, quiz, flashcards };
+  }
+
+  const VIDEOS = [
+    /* --- LOCAL OFFLINE + NASA SPACE & SCIENCE --- */
+    {
+      id: 'ytx-nasa-iss',
+      title: 'Earth Views from the International Space Station',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: true,
+      isFeatured: true,
+      isLocalOffline: true,
+      durationSec: 120,
+      durationText: '02:00',
+      resolutionLabel: 'Local MP4 • HD',
+      viewsText: '2.4M demo views',
+      viewsNum: 2400000,
+      uploadDateText: 'NASA Public Domain',
+      uploadDaysAgo: 2,
+      thumbnail: 'assets/thumbnails/nasa_iss.jpg',
+      videoUrl: 'assets/videos/local_nasa_iss.mp4',
+      qualitySources: [
+        { label: 'Local Offline MP4', url: 'assets/videos/local_nasa_iss.mp4' },
+        { label: 'NASA Medium Stream', url: 'https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~medium.mp4' }
+      ],
+      sourceType: 'html5-local',
+      attribution: 'NASA / Public Domain (Local Offline Clip)',
+      tags: ['space', 'earth', 'iss', 'nasa', 'orbital', 'science'],
+      description: 'High-definition orbital photography captured from the International Space Station showing cloud systems, atmospheric limb glow, and continental coastlines.',
+      chapters: [
+        { time: 0, label: 'Orbital Horizon Overview' },
+        { time: 35, label: 'Atmospheric Limb & Sun Glint' },
+        { time: 75, label: 'Continental Pass' }
+      ],
+      transcript: [
+        { time: 0, text: 'Orbiting at roughly 400 kilometers altitude, the International Space Station circles Earth sixteen times every day.' },
+        { time: 35, text: 'Sunlight grazing the horizon reveals the razor-thin blue scattering layer of our atmosphere.' },
+        { time: 75, text: 'Cloud formations, ocean currents, and city grids pass smoothly beneath the orbital track.' }
+      ],
+      assistant: makeAssistant(
+        'Orbital Earth observation footage captured aboard the ISS highlighting atmospheric scattering and Earth science.',
+        ['ISS orbits at ~400 km altitude at 7.66 km/s.', 'Rayleigh scattering creates the thin blue atmospheric limb.', 'Astronaut photography supports climate and weather tracking.'],
+        [{ term: 'Low Earth Orbit (LEO)', def: 'Orbital altitude roughly 160–2,000 km above Earth.' }],
+        [{ q: 'How fast does the ISS orbit Earth?', a: 'Approximately 28,000 km/h (7.66 km/s), completing an orbit every ~92 minutes.' }],
+        [{ question: 'Approximately how many sunrises does the ISS crew see in 24 hours?', options: ['1', '4', '16', '32'], correct: 2, explanation: 'At ~90 minutes per orbit, the station completes about 16 orbits per Earth day.' }],
+        [{ front: 'ISS Orbital Altitude', back: '~400 km in Low Earth Orbit' }]
+      ),
+      defaultComments: [{ id: 'cm1', author: 'Maya Lin (Demo)', text: 'Plays smoothly even offline from the local NASA asset!', likes: 48, time: '1d ago', replies: [] }]
+    },
+    {
+      id: 'ytx-nasa-sdo',
+      title: 'SDO Year 7: Dynamic Solar Corona Observations',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: true,
+      isLocalOffline: true,
+      durationSec: 120,
+      durationText: '02:00',
+      resolutionLabel: 'Local MP4 • HD',
+      viewsText: '1.6M demo views',
+      viewsNum: 1600000,
+      uploadDateText: 'NASA GSFC Public Domain',
+      uploadDaysAgo: 4,
+      thumbnail: 'assets/thumbnails/nasa_sdo.jpg',
+      videoUrl: 'assets/videos/local_nasa_sdo.mp4',
+      sourceType: 'html5-local',
+      attribution: 'NASA Goddard Space Flight Center / Public Domain',
+      tags: ['sun', 'solar', 'sdo', 'astrophysics', 'nasa', 'space'],
+      description: 'Extreme ultraviolet observations from NASA Solar Dynamics Observatory capturing solar flares, coronal loops, and magnetic flux.',
+      chapters: [{ time: 0, label: 'Extreme UV Solar Disk' }, { time: 50, label: 'Coronal Mass Ejections' }],
+      transcript: [
+        { time: 0, text: 'NASA Solar Dynamics Observatory monitors the Sun continuously across multiple extreme ultraviolet wavelengths.' },
+        { time: 50, text: 'Magnetic reconnection triggers luminous coronal loops and plasma eruptions.' }
+      ],
+      assistant: makeAssistant(
+        'Extreme-ultraviolet solar observations showing plasma loops and active magnetic regions across the Sun.',
+        ['SDO captures multi-wavelength EUV imagery of the solar corona.', 'Magnetic field lines sculpt giant glowing plasma arches.'],
+        [{ term: 'Coronal Loop', def: 'Arch of glowing solar plasma trapped along magnetic field lines.' }],
+        [{ q: 'Why observe the Sun in extreme ultraviolet?', a: 'EUV wavelengths reveal million-kelvin plasma in the solar corona invisible in ordinary white light.' }],
+        [{ question: 'What drives solar flares and coronal loops?', options: ['Ocean tides', 'Solar magnetic fields', 'Lunar gravity', 'Tectonic plates'], correct: 1, explanation: 'Twisted magnetic flux ropes store and release immense energy in the corona.' }],
+        [{ front: 'SDO Acronym', back: 'Solar Dynamics Observatory' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-nasa-smbh',
+      title: 'Supermassive Black Hole Binary Inspiral Simulation',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: false,
+      isLocalOffline: true,
+      durationSec: 80,
+      durationText: '01:20',
+      resolutionLabel: 'Local MP4 • HD',
+      viewsText: '1.2M demo views',
+      viewsNum: 1200000,
+      uploadDateText: 'NASA SVS Public Domain',
+      uploadDaysAgo: 6,
+      thumbnail: 'assets/thumbnails/nasa_smbh.jpg',
+      videoUrl: 'assets/videos/local_nasa_smbh.mp4',
+      sourceType: 'html5-local',
+      attribution: 'NASA Scientific Visualization Studio / Public Domain',
+      tags: ['black hole', 'relativity', 'simulation', 'nasa', 'physics'],
+      description: 'Supercomputer relativistic magnetohydrodynamic simulation showing glowing accretion disks around spiraling supermassive black holes.',
+      chapters: [{ time: 0, label: 'Binary Accretion Disks' }, { time: 40, label: 'Gravitational Lensing' }],
+      transcript: [
+        { time: 0, text: 'Two supermassive black holes spiral closer as gas accretes into superheated UV and X-ray glowing disks.' },
+        { time: 40, text: 'Extreme spacetime curvature bends light from the far side of each disk over and under the shadow.' }
+      ],
+      assistant: makeAssistant(
+        'Relativistic astrophysics visualization illustrating accretion disk dynamics and gravitational lensing in a black hole binary.',
+        ['Accretion gas heats up via friction and magnetic turbulence.', 'Gravitational lensing warps the apparent geometry of the rear disk.'],
+        [{ term: 'Gravitational Lensing', def: 'Bending of light trajectories by curved spacetime around massive objects.' }],
+        [{ q: 'Why does the accretion disk appear warped above the black hole?', a: 'Light from behind the black hole is bent over the top by intense spacetime curvature.' }],
+        [{ question: 'What heats gas in an accretion disk to emit X-rays?', options: ['Chemical combustion', 'Gravitational potential energy & magnetic friction', 'Moonlight', 'Solar wind'], correct: 1, explanation: 'Infalling matter converts gravitational energy into intense thermal radiation.' }],
+        [{ front: 'Event Horizon', back: 'Boundary where escape velocity reaches speed of light' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-nasa-jwst',
+      title: 'Engineering the James Webb Space Telescope',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: true,
+      durationSec: 180,
+      durationText: '03:00',
+      resolutionLabel: '720p HD',
+      viewsText: '980K demo views',
+      viewsNum: 980000,
+      uploadDateText: 'NASA Public Domain',
+      uploadDaysAgo: 5,
+      thumbnail: 'assets/thumbnails/nasa_jwst.jpg',
+      videoUrl: 'https://images-assets.nasa.gov/video/News%20Conference%20on%20the%20Engineering%20of%20the%20James%20Webb%20Space%20Telescope/News%20Conference%20on%20the%20Engineering%20of%20the%20James%20Webb%20Space%20Telescope~medium.mp4',
+      sourceType: 'html5-remote',
+      attribution: 'NASA / Public Domain',
+      tags: ['jwst', 'telescope', 'engineering', 'infrared', 'space'],
+      description: 'Engineers discuss the segmented gold-coated beryllium primary mirror and five-layer sunshield of the James Webb Space Telescope.',
+      chapters: [{ time: 0, label: 'Segmented Mirror Engineering' }, { time: 90, label: 'Sunshield & L2 Orbit' }],
+      transcript: [
+        { time: 0, text: 'Eighteen hexagonal beryllium mirror segments unfold in space with nanometer-scale actuator precision.' },
+        { time: 90, text: 'A five-layer Kapton sunshield keeps infrared detectors cryogenically cold at Lagrange Point 2.' }
+      ],
+      assistant: makeAssistant(
+        'Overview of JWST optical engineering, foldable mirror actuators, and thermal isolation at L2.',
+        ['18 gold-coated hexagonal mirror segments act as a 6.5m aperture.', 'Operates at Sun-Earth L2 for passive infrared cooling.'],
+        [{ term: 'Lagrange Point L2', def: 'Gravitationally stable point ~1.5 million km beyond Earth away from the Sun.' }],
+        [{ q: 'Why coat JWST mirrors in gold?', a: 'Gold reflects infrared wavelengths with exceptional efficiency.' }],
+        [{ question: 'How many hexagonal mirror segments form JWST primary mirror?', options: ['6', '12', '18', '36'], correct: 2, explanation: 'Eighteen gold-coated beryllium segments combine into a 6.5-meter mirror.' }],
+        [{ front: 'JWST Mirror Coating', back: 'Thin layer of gold for infrared reflectivity' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-nasa-mars',
+      title: 'Perseverance Rover Landing on Mars — First Front-Row Seat',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: true,
+      durationSec: 205,
+      durationText: '03:25',
+      resolutionLabel: '720p HD',
+      viewsText: '4.1M demo views',
+      viewsNum: 4100000,
+      uploadDateText: 'NASA JPL Public Domain',
+      uploadDaysAgo: 3,
+      thumbnail: 'assets/thumbnails/nasa_mars.jpg',
+      videoUrl: 'https://images-assets.nasa.gov/video/NHQ_2021_0222_VF_NASA%20Provides%20First%20Front-Row%20Seat%20to%20Perseverance%20Rover%E2%80%99s%20Landing%20on%20Mars/NHQ_2021_0222_VF_NASA%20Provides%20First%20Front-Row%20Seat%20to%20Perseverance%20Rover%E2%80%99s%20Landing%20on%20Mars~medium.mp4',
+      sourceType: 'html5-remote',
+      attribution: 'NASA / JPL-Caltech / Public Domain',
+      tags: ['mars', 'perseverance', 'rover', 'skycrane', 'space'],
+      description: 'Real onboard engineering cameras capturing supersonic parachute deployment, heat shield separation, and Sky Crane touchdown in Jezero Crater.',
+      chapters: [{ time: 0, label: 'Supersonic Parachute' }, { time: 80, label: 'Heat Shield Drop' }, { time: 145, label: 'Sky Crane Touchdown' }],
+      transcript: [
+        { time: 0, text: 'The 21.5-meter supersonic parachute inflates in the thin Martian atmosphere.' },
+        { time: 80, text: 'Terrain Relative Navigation scans Jezero Crater below as the heat shield falls away.' }
+      ],
+      assistant: makeAssistant(
+        'Actual entry, descent, and landing footage from Mars Perseverance rover cameras.',
+        ['Parachute deploys at supersonic speeds.', 'Sky Crane lowers the rover on nylon bridles onto Jezero Crater.'],
+        [{ term: 'Jezero Crater', def: 'Ancient Martian lakebed delta selected for astrobiology exploration.' }],
+        [{ q: 'Why use a Sky Crane maneuver?', a: 'It avoids kicking up dust clouds onto delicate rover optics while gently setting wheels down.' }],
+        [{ question: 'Where did Perseverance land on Mars?', options: ['Olympus Mons', 'Jezero Crater', 'Valles Marineris', 'South Pole'], correct: 1, explanation: 'Jezero Crater preserves an ancient river delta ideal for biosignature research.' }],
+        [{ front: 'EDL Phase', back: 'Entry, Descent, and Landing (~7 minutes)' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-nasa-apollo',
+      title: 'Apollo 11 Mission Introduction — Lunar Exploration',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 120,
+      durationText: '02:00',
+      resolutionLabel: '720p HD',
+      viewsText: '1.8M demo views',
+      viewsNum: 1800000,
+      uploadDateText: 'NASA Public Domain',
+      uploadDaysAgo: 10,
+      thumbnail: 'assets/thumbnails/nasa_apollo11.jpg',
+      videoUrl: 'https://images-assets.nasa.gov/video/Apollo_11_Introduction_720p/Apollo_11_Introduction_720p~medium.mp4',
+      sourceType: 'html5-remote',
+      attribution: 'NASA Historic Archive / Public Domain',
+      tags: ['apollo 11', 'moon', 'history', 'saturn v', 'nasa'],
+      description: 'Historic NASA documentary introduction covering the Saturn V launch, lunar orbit, and first human landing on the Sea of Tranquility.',
+      chapters: [{ time: 0, label: 'Saturn V Liftoff' }, { time: 60, label: 'Lunar Descent' }],
+      transcript: [{ time: 0, text: 'Apollo 11 carried three astronauts aboard the Saturn V toward humanity’s first lunar landing.' }],
+      assistant: makeAssistant(
+        'Concise historic overview of the Apollo 11 lunar mission.',
+        ['Saturn V remains an iconic heavy-lift launch vehicle.', 'Eagle lunar module touched down in Tranquility Base.'],
+        [{ term: 'Lunar Module Eagle', def: 'Two-stage spacecraft built specifically to land on and ascend from the Moon.' }],
+        [{ q: 'Where did Apollo 11 land?', a: 'Mare Tranquillitatis (Sea of Tranquility).' }],
+        [{ question: 'Which rocket launched Apollo 11?', options: ['Falcon Heavy', 'Saturn V', 'Atlas V', 'Soyuz'], correct: 1, explanation: 'The three-stage Saturn V launched Apollo 11 in July 1969.' }],
+        [{ front: 'Apollo 11 Landing Site', back: 'Sea of Tranquility (Mare Tranquillitatis)' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-eclipse',
+      title: '2026 Total Solar Eclipse — Official NASA Path Trailer',
+      channelId: 'ch-nasa',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 45,
+      durationText: '00:45',
+      resolutionLabel: '1080p HD',
+      viewsText: '690K demo views',
+      viewsNum: 690000,
+      uploadDateText: 'NASA Public Domain',
+      uploadDaysAgo: 3,
+      thumbnail: 'assets/thumbnails/wiki_eclipse.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/2026_Total_Solar_Eclipse_%28Official_NASA_Trailer%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'NASA / Wikimedia Commons (Public Domain)',
+      tags: ['eclipse', 'solar', 'astronomy', 'nasa', '2026'],
+      description: 'Official NASA visualization tracing the path of totality for the August 2026 total solar eclipse across Greenland, Iceland, and Spain.',
+      chapters: [{ time: 0, label: 'Path of Totality' }],
+      transcript: [{ time: 0, text: 'In August 2026, the Moon’s umbra sweeps across the Arctic, Iceland, and the Iberian Peninsula.' }],
+      assistant: makeAssistant('Overview of the 2026 Total Solar Eclipse totality trajectory.', ['Totality passes across Greenland, Iceland, and Spain.', 'Safe solar viewing filters are mandatory outside totality.'], [], [], [], []),
+      defaultComments: []
+    },
+
+    /* --- BLENDER FOUNDATION OPEN MOVIES (CINEMATIC FILMS) --- */
+    {
+      id: 'ytx-blender-bbb',
+      title: 'Big Buck Bunny (Blender Open Movie)',
+      channelId: 'ch-blender',
+      category: 'Cinematic Films',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 635,
+      durationText: '10:35',
+      resolutionLabel: '2160p 4K',
+      viewsText: '5.8M demo views',
+      viewsNum: 5800000,
+      uploadDateText: 'Blender Foundation (CC BY)',
+      uploadDaysAgo: 12,
+      thumbnail: 'assets/thumbnails/blender_bbb.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Big_Buck_Bunny_4K.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Blender Foundation / CC BY 3.0',
+      tags: ['blender', 'animation', 'open movie', 'cinema', '3d'],
+      description: 'The classic open-source 3D animated short film produced by the Blender Institute, showcasing fur rendering, outdoor lighting, and character animation.',
+      chapters: [{ time: 0, label: 'Morning in the Meadow' }, { time: 180, label: 'The Three Rodents' }, { time: 390, label: 'Meadow Traps & Finale' }],
+      transcript: [{ time: 0, text: 'Big Buck Bunny is an open-source animated comedy created entirely with Blender 3D.' }],
+      assistant: makeAssistant('Open-source 3D animated short demonstrating Blender character rigging, fur, and foliage simulation.', ['Created with open-source Blender software under CC BY 3.0.', 'Pioneered open movie production pipelines.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-blender-sintel',
+      title: 'Sintel — Fantasy Animated Short (Blender Open Movie)',
+      channelId: 'ch-blender',
+      category: 'Cinematic Films',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 888,
+      durationText: '14:48',
+      resolutionLabel: '2160p 4K',
+      viewsText: '4.3M demo views',
+      viewsNum: 4300000,
+      uploadDateText: 'Blender Foundation (CC BY)',
+      uploadDaysAgo: 14,
+      thumbnail: 'assets/thumbnails/blender_sintel.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Sintel_movie_4K.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Blender Foundation / CC BY 3.0',
+      tags: ['sintel', 'blender', 'fantasy', 'cinema', 'film'],
+      description: 'A dramatic fantasy open movie following Sintel across deserts and snowy peaks in search of a young dragon named Scales.',
+      chapters: [{ time: 0, label: 'Snowy Mountain Opening' }, { time: 260, label: 'Desert Journey' }, { time: 620, label: 'Dragon Cavern Climax' }],
+      transcript: [{ time: 0, text: 'Sintel embarks on a perilous journey across icy peaks and ancient cities.' }],
+      assistant: makeAssistant('Blender Durian open movie blending epic fantasy storytelling with volumetric lighting and cloth simulation.', ['Produced by Blender Foundation under CC BY 3.0.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-blender-tos',
+      title: 'Tears of Steel — Sci-Fi Live Action & VFX (Blender)',
+      channelId: 'ch-blender',
+      category: 'Cinematic Films',
+      isEducational: false,
+      isTrending: false,
+      durationSec: 734,
+      durationText: '12:14',
+      resolutionLabel: '1080p HD',
+      viewsText: '2.9M demo views',
+      viewsNum: 2900000,
+      uploadDateText: 'Blender Foundation (CC BY)',
+      uploadDaysAgo: 18,
+      thumbnail: 'assets/thumbnails/blender_tos.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/c/cb/Tears_of_Steel_1080p.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Blender Foundation / Mango Open Movie (CC BY 3.0)',
+      tags: ['sci-fi', 'vfx', 'blender', 'cinema', 'robots'],
+      description: 'Set in a futuristic Amsterdam, warriors and scientists attempt to rescue the world from destructive robots in this open VFX short film.',
+      chapters: [{ time: 0, label: 'Amsterdam Dome' }, { time: 300, label: 'Hologram Lab' }],
+      transcript: [{ time: 0, text: 'Tears of Steel combines live-action cinematography with open-source motion tracking and CGI compositing.' }],
+      assistant: makeAssistant('Open VFX sci-fi short built with Blender camera tracking and node-based compositing.', ['Demonstrates live-action + CGI compositing in open-source tools.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-blender-ed',
+      title: 'Elephants Dream — Surreal Open 3D Short',
+      channelId: 'ch-blender',
+      category: 'Cinematic Films',
+      isEducational: false,
+      isTrending: false,
+      durationSec: 654,
+      durationText: '10:54',
+      resolutionLabel: '360p SD',
+      viewsText: '1.7M demo views',
+      viewsNum: 1700000,
+      uploadDateText: 'Blender Foundation (CC BY)',
+      uploadDaysAgo: 25,
+      thumbnail: 'assets/thumbnails/blender_ed.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/02/Elephants_Dream%28HQ%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Orange Open Movie Project (CC BY 2.5)',
+      tags: ['blender', 'surreal', 'open movie', 'animation'],
+      description: 'The world’s first open-source 3D animated film, exploring a vast mechanical surreal world inhabited by Proog and Emo.',
+      chapters: [{ time: 0, label: 'Inside the Machine' }],
+      transcript: [{ time: 0, text: 'Proog guides Emo through an endless mechanical labyrinth.' }],
+      assistant: makeAssistant('Pioneering 2006 open-source 3D animated short.', ['First ever open movie released with full production files.'], [], [], [], []),
+      defaultComments: []
+    },
+
+    /* --- PROGRAMMING, ALGORITHMS & MATH --- */
+    {
+      id: 'ytx-prog-1',
+      title: '15 Sorting Algorithms Visualized in 6 Minutes',
+      channelId: 'ch-mit',
+      category: 'Programming & Education',
+      isEducational: true,
+      isTrending: true,
+      durationSec: 350,
+      durationText: '05:50',
+      resolutionLabel: '720p HD',
+      viewsText: '3.1M demo views',
+      viewsNum: 3100000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 4,
+      thumbnail: 'assets/thumbnails/wiki_sorting.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/15_Sorting_Algorithms_in_6_Minutes.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Timo Bingmann / Wikimedia Commons (CC BY 3.0)',
+      tags: ['algorithms', 'sorting', 'quicksort', 'mergesort', 'dsa', 'programming'],
+      description: 'Side-by-side visual and audibilized comparison of Selection Sort, Insertion Sort, QuickSort, MergeSort, HeapSort, Radix Sort, and more.',
+      chapters: [{ time: 0, label: 'Quadratic Sorts (Selection / Insertion)' }, { time: 110, label: 'Divide & Conquer (Quick / Merge)' }, { time: 230, label: 'Heap & Radix Sorts' }],
+      transcript: [
+        { time: 0, text: 'Simple O(n^2) sorts compare adjacent or minimum elements one pass at a time.' },
+        { time: 110, text: 'QuickSort and MergeSort achieve O(n log n) average performance by partitioning inputs recursively.' },
+        { time: 230, text: 'Radix sort distributes integers digit by digit without element-to-element comparisons.' }
+      ],
+      assistant: makeAssistant(
+        'Visualizes 15 classic sorting algorithms, making Big-O time complexity differences immediately obvious.',
+        ['Comparison sorts cannot beat O(n log n) worst-case.', 'QuickSort shines in-place with great cache locality.', 'Radix Sort runs in O(d·n) for bounded-length keys.'],
+        [{ term: 'Divide & Conquer', def: 'Splitting an array recursively into smaller subproblems before combining.' }],
+        [{ q: 'Which sorting algorithm is shown to be O(n log n) guaranteed?', a: 'MergeSort and HeapSort both guarantee O(n log n) worst-case time.' }],
+        [{ question: 'What is the average time complexity of MergeSort?', options: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(2^n)'], correct: 1, explanation: 'MergeSort splits in log n levels doing O(n) merging work per level.' }],
+        [{ front: 'QuickSort Average Complexity', back: 'O(n log n)' }]
+      ),
+      defaultComments: [{ id: 'cm2', author: 'Devika N. (Demo)', text: 'Best visual intuition for QuickSort vs Radix Sort!', likes: 92, time: '2d ago', replies: [] }]
+    },
+    {
+      id: 'ytx-wiki-fourier',
+      title: 'Complex Fourier Series Tracing Epicycles (With Audio)',
+      channelId: 'ch-mit',
+      category: 'Programming & Education',
+      isEducational: true,
+      isTrending: true,
+      durationSec: 224,
+      durationText: '03:44',
+      resolutionLabel: '720p HD',
+      viewsText: '1.4M demo views',
+      viewsNum: 1400000,
+      uploadDateText: 'Wikimedia Commons (CC BY-SA 4.0)',
+      uploadDaysAgo: 7,
+      thumbnail: 'assets/thumbnails/wiki_fourier.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3e/Animation_%28with_audio%29_of_complex_Fourier_series_tracing_the_letter_%27e%27.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY-SA 4.0)',
+      tags: ['fourier', 'math', 'signal processing', 'epicycles', 'programming'],
+      description: 'Animated mathematical demonstration showing how summing rotating complex vectors at integer frequencies can draw arbitrary 2D curves.',
+      chapters: [{ time: 0, label: 'Low-Frequency Harmonics' }, { time: 110, label: 'High-Frequency Precision' }],
+      transcript: [
+        { time: 0, text: 'Each spinning circle represents a complex exponential rotating at frequency k.' },
+        { time: 110, text: 'Adding more harmonics sharpens corners until the tip traces the curve smoothly.' }
+      ],
+      assistant: makeAssistant(
+        'Shows how complex Fourier series decompose any periodic 2D path into spinning phasor circles.',
+        ['Each epicycle spins at a constant integer frequency.', 'Higher harmonics refine sharp edges and fine detail.'],
+        [{ term: 'Phasor', def: 'Rotating complex vector representing amplitude and phase of one frequency.' }],
+        [{ q: 'How does adding more circles affect the drawing?', a: 'More high-frequency terms sharpen corners and reduce approximation error.' }],
+        [{ question: 'What does each rotating vector represent in a Fourier series?', options: ['A single frequency component', 'A random walk', 'A matrix inverse', 'A prime number'], correct: 0, explanation: 'Each vector represents one harmonic frequency c_n * e^(i*n*t).' }],
+        [{ front: 'Fourier Decomposition', back: 'Any periodic signal as a sum of sinusoids/phasors' }]
+      ),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-bfs',
+      title: 'Breadth-First Search (BFS) Shortest Path Grid Animation',
+      channelId: 'ch-mit',
+      category: 'Programming & Education',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 21,
+      durationText: '00:21',
+      resolutionLabel: '720p HD',
+      viewsText: '520K demo views',
+      viewsNum: 520000,
+      uploadDateText: 'Wikimedia Commons (CC BY-SA 4.0)',
+      uploadDaysAgo: 9,
+      thumbnail: 'assets/thumbnails/wiki_bfs.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/f2/Breadth-First-Search-Algorithm-Grid.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY-SA 4.0)',
+      tags: ['bfs', 'graph', 'algorithms', 'dsa', 'shortest path'],
+      description: 'Clean animation illustrating Breadth-First Search expanding outward wave-by-wave across an unweighted grid using a FIFO queue.',
+      chapters: [{ time: 0, label: 'Wavefront Expansion' }],
+      transcript: [{ time: 0, text: 'BFS visits all cells at distance d before moving to distance d+1, guaranteeing shortest unweighted paths.' }],
+      assistant: makeAssistant('Demonstrates BFS level-order wavefront expansion.', ['Uses a FIFO Queue.', 'Optimal for unweighted shortest paths.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-dna',
+      title: 'DNA Replication in 3D — Molecular Machinery',
+      channelId: 'ch-science',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 208,
+      durationText: '03:28',
+      resolutionLabel: '1080p HD',
+      viewsText: '2.1M demo views',
+      viewsNum: 2100000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 11,
+      thumbnail: 'assets/thumbnails/wiki_dna.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/DNA_replication_-_3D.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 3.0)',
+      tags: ['dna', 'biology', 'science', '3d', 'molecular'],
+      description: 'Detailed 3D molecular animation of helicase unzipping the DNA double helix and DNA polymerase synthesizing leading and lagging strands.',
+      chapters: [{ time: 0, label: 'Helicase Unwinding' }, { time: 95, label: 'Leading & Lagging Strands' }],
+      transcript: [{ time: 0, text: 'Helicase unwinds the double helix while DNA polymerase adds complementary base pairs.' }],
+      assistant: makeAssistant('3D biological visualization of semiconservative DNA replication.', ['Helicase separates parent strands.', 'DNA polymerase synthesizes 5-prime to 3-prime.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-galaxy',
+      title: 'Cartwheel Galaxy Gravitational Collision Simulation',
+      channelId: 'ch-science',
+      category: 'Science & Space',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 29,
+      durationText: '00:29',
+      resolutionLabel: '2000px Square HD',
+      viewsText: '740K demo views',
+      viewsNum: 740000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 8,
+      thumbnail: 'assets/thumbnails/wiki_galaxy.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3a/Cartwheel_galaxy_simulation.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 3.0)',
+      tags: ['galaxy', 'astrophysics', 'simulation', 'science', 'space'],
+      description: 'N-body astrophysics simulation depicting how a high-speed galactic collision triggers outward star-forming ring waves.',
+      chapters: [{ time: 0, label: 'Galactic Impact & Ring Wave' }],
+      transcript: [{ time: 0, text: 'A compact companion galaxy punches through a spiral disk, launching an expanding ring of star formation.' }],
+      assistant: makeAssistant('N-body simulation of ring galaxy formation via galactic collision.', ['Shows outward density wave rippling across stars and gas.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-wave',
+      title: 'Coherent Wave Compounding Physics Demonstration',
+      channelId: 'ch-science',
+      category: 'Programming & Education',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 15,
+      durationText: '00:15',
+      resolutionLabel: 'CC0 Physics',
+      viewsText: '310K demo views',
+      viewsNum: 310000,
+      uploadDateText: 'Wikimedia Commons (CC0)',
+      uploadDaysAgo: 15,
+      thumbnail: 'assets/thumbnails/wiki_wave.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Coherent_Compounding.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC0 Public Domain)',
+      tags: ['physics', 'waves', 'ultrasound', 'science', 'math'],
+      description: 'Physics visualization demonstrating coherent phase alignment and wave superposition.',
+      chapters: [{ time: 0, label: 'Phase Alignment' }],
+      transcript: [{ time: 0, text: 'Coherent waves sum constructively when their phases align.' }],
+      assistant: makeAssistant('Illustrates coherent wave superposition.', ['Constructive interference amplifies signal-to-noise ratio.'], [], [], [], []),
+      defaultComments: []
+    },
+
+    /* --- TRAVEL, NATURE & WILDLIFE --- */
+    {
+      id: 'ytx-wiki-italy',
+      title: '2 Weeks In Italy — A Cinematic Travel Film',
+      channelId: 'ch-travel',
+      category: 'Travel & Nature',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 270,
+      durationText: '04:30',
+      resolutionLabel: '2160p 4K',
+      viewsText: '2.9M demo views',
+      viewsNum: 2900000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 4,
+      thumbnail: 'assets/thumbnails/wiki_italy.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 3.0)',
+      tags: ['italy', 'travel', '4k', 'cinematography', 'europe'],
+      description: 'A 4K travel film capturing Venice canals, Tuscan hills, Rome architecture, and Amalfi Coast golden hour vistas.',
+      chapters: [{ time: 0, label: 'Venice & Architecture' }, { time: 130, label: 'Tuscany & Coastline' }],
+      transcript: [{ time: 0, text: 'Cinematic journey across northern and southern Italy in ultra-high definition.' }],
+      assistant: makeAssistant('4K cinematic travel montage across Italian landmarks.', ['Shot across Venice, Florence, Rome, and the Amalfi Coast.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-aurora',
+      title: 'Aurora Borealis — Iceland Northern Lights Timelapse',
+      channelId: 'ch-nature',
+      category: 'Travel & Nature',
+      isEducational: true,
+      isTrending: true,
+      durationSec: 9,
+      durationText: '00:09',
+      resolutionLabel: '1080p HD',
+      viewsText: '1.1M demo views',
+      viewsNum: 1100000,
+      uploadDateText: 'Wikimedia Commons (CC BY 4.0)',
+      uploadDaysAgo: 1,
+      thumbnail: 'assets/thumbnails/wiki_aurora.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 4.0)',
+      tags: ['aurora', 'iceland', 'nature', 'timelapse', 'night sky'],
+      description: 'Crisp Full HD timelapse of emerald solar-wind aurora curtains dancing over the Icelandic winter night sky.',
+      chapters: [{ time: 0, label: 'Aurora Curtain Pass' }],
+      transcript: [{ time: 0, text: 'Charged solar particles collide with upper atmospheric oxygen to emit emerald green auroras.' }],
+      assistant: makeAssistant('1080p aurora borealis timelapse from Iceland.', ['Green emission comes from excited oxygen atoms around 100 km altitude.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-coral',
+      title: 'Coral Sea Marine Park — Reef Wildlife Exploration',
+      channelId: 'ch-nature',
+      category: 'Travel & Nature',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 31,
+      durationText: '00:31',
+      resolutionLabel: '1080p HD',
+      viewsText: '640K demo views',
+      viewsNum: 640000,
+      uploadDateText: 'Ifremer / CC BY 4.0',
+      uploadDaysAgo: 6,
+      thumbnail: 'assets/thumbnails/wiki_coral.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/First_record_of_the_species_Chilomycterus_reticulatus_at_the_Chesterfield-Bellona_reef_complex_in_the_Coral_Sea_Marine_Park_%28Ifremer_00675-78690%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Ifremer / Wikimedia Commons (CC BY 4.0)',
+      tags: ['ocean', 'wildlife', 'coral', 'marine', 'nature'],
+      description: 'Underwater scientific survey footage from the Chesterfield-Bellona reef complex in the Coral Sea Marine Park.',
+      chapters: [{ time: 0, label: 'Coral Reef Survey' }],
+      transcript: [{ time: 0, text: 'Deep reef camera survey documenting spotted burrfish and stony corals.' }],
+      assistant: makeAssistant('Marine biology field footage from Coral Sea reefs.', ['Documents reef biodiversity in 1080p.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-birds',
+      title: 'Birds Diving in Slow Motion — Coastal Wildlife',
+      channelId: 'ch-nature',
+      category: 'Travel & Nature',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 52,
+      durationText: '00:52',
+      resolutionLabel: '720p HD',
+      viewsText: '480K demo views',
+      viewsNum: 480000,
+      uploadDateText: 'Public Domain',
+      uploadDaysAgo: 9,
+      thumbnail: 'assets/thumbnails/wiki_birds.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Birds_diving.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (Public Domain)',
+      tags: ['wildlife', 'birds', 'slow motion', 'nature'],
+      description: 'High-speed wildlife study capturing seabirds folding their wings and plunging cleanly beneath ocean waves.',
+      chapters: [{ time: 0, label: 'Aerial Plunge Dive' }],
+      transcript: [{ time: 0, text: 'Seabirds fold wings backward just milliseconds before water impact to minimize drag.' }],
+      assistant: makeAssistant('Slow-motion aerodynamics of diving seabirds.', ['Aerodynamic wing tuck reduces splash and protects joints.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-waterfall',
+      title: 'Cavitt Creek Falls — Oregon Forest Nature Escape',
+      channelId: 'ch-nature',
+      category: 'Travel & Nature',
+      isEducational: false,
+      isTrending: false,
+      durationSec: 8,
+      durationText: '00:08',
+      resolutionLabel: '720p HD',
+      viewsText: '390K demo views',
+      viewsNum: 390000,
+      uploadDateText: 'BLM Public Domain',
+      uploadDaysAgo: 11,
+      thumbnail: 'assets/thumbnails/wiki_waterfall.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/62/-mypubliclandsroadtrip_2016-_Beat_the_Heat%2C_Cavitt_Creek_Falls_Recreation_Site_%2828735388571%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'US Bureau of Land Management (Public Domain)',
+      tags: ['waterfall', 'forest', 'nature', 'relaxing'],
+      description: 'Peaceful cascade footage from Cavitt Creek Falls Recreation Site in Oregon.',
+      chapters: [{ time: 0, label: 'Cascade Stream' }],
+      transcript: [{ time: 0, text: 'Freshwater cascades over mossy basalt ledges in Oregon.' }],
+      assistant: makeAssistant('Relaxing nature clip of Cavitt Creek Falls.', ['Ideal for relaxed mood discovery.'], [], [], [], []),
+      defaultComments: []
+    },
+
+    /* --- TECHNOLOGY & AUTOMOTIVE --- */
+    {
+      id: 'ytx-wiki-drift',
+      title: 'FPV Drone Track Cinematography — Twilight Automotive Drift',
+      channelId: 'ch-travel',
+      category: 'Technology',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 162,
+      durationText: '02:42',
+      resolutionLabel: '2160p 4K',
+      viewsText: '1.9M demo views',
+      viewsNum: 1900000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 3,
+      thumbnail: 'assets/thumbnails/wiki_drift.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Cars_drifting_around_a_race_track_at_twilight_and_night_as_viewed_from_FPV_drone.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 3.0)',
+      tags: ['automotive', 'fpv', 'drone', 'cars', '4k', 'technology'],
+      description: 'High-speed FPV chase drone footage tracking drift cars corner-to-corner under twilight and track floodlights in 4K.',
+      chapters: [{ time: 0, label: 'Twilight Warmup' }, { time: 75, label: 'Night Tandem Drifts' }],
+      transcript: [{ time: 0, text: 'First-person-view cine-lifter drones match race car acceleration through tight apexes.' }],
+      assistant: makeAssistant('4K FPV drone pursuit cinematography of drift cars.', ['Combines agile brushless FPV flight with automotive cinematography.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-vtol',
+      title: 'Armed Cobalt 110 G-VTOL Autonomous Drone Flight Test',
+      channelId: 'ch-mit',
+      category: 'Technology',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 18,
+      durationText: '00:18',
+      resolutionLabel: '1080p HD',
+      viewsText: '430K demo views',
+      viewsNum: 430000,
+      uploadDateText: 'Wikimedia Commons (CC BY-SA 4.0)',
+      uploadDaysAgo: 5,
+      thumbnail: 'assets/thumbnails/wiki_vtol.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Armed_Cobalt_110_G-VTOL_Drone.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY-SA 4.0)',
+      tags: ['drone', 'vtol', 'robotics', 'technology', 'aviation'],
+      description: 'Vertical takeoff and hover stability demonstration of a hybrid VTOL unmanned aerial platform.',
+      chapters: [{ time: 0, label: 'Vertical Liftoff' }],
+      transcript: [{ time: 0, text: 'Tilt-rotor VTOL drones combine vertical launch flexibility with fixed-wing cruise efficiency.' }],
+      assistant: makeAssistant('Demonstrates VTOL UAV hover and flight stability.', ['VTOL eliminates runway requirements.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-drone-blm',
+      title: 'Quadcopter Field Surveying & Pilot Training',
+      channelId: 'ch-mit',
+      category: 'Technology',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 39,
+      durationText: '00:39',
+      resolutionLabel: '1280p HD',
+      viewsText: '280K demo views',
+      viewsNum: 280000,
+      uploadDateText: 'BLM Public Domain',
+      uploadDaysAgo: 12,
+      thumbnail: 'assets/thumbnails/wiki_drone_blm.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/0f/BLM_drone_training_%2834216006294%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'US Bureau of Land Management (Public Domain)',
+      tags: ['drone', 'uav', 'technology', 'surveying'],
+      description: 'Field demonstration of unmanned aerial system pre-flight checks, telemetry, and terrain mapping.',
+      chapters: [{ time: 0, label: 'Telemetry & Flight Check' }],
+      transcript: [{ time: 0, text: 'Drones map terrain rapidly for conservation and geological surveys.' }],
+      assistant: makeAssistant('Field UAV flight training and telemetry overview.', ['Highlights aerial photogrammetry applications.'], [], [], [], []),
+      defaultComments: []
+    },
+
+    /* --- MUSIC & GAMING --- */
+    {
+      id: 'ytx-wiki-piano',
+      title: 'Beethoven D Major Sonata — Live Grand Piano Performance',
+      channelId: 'ch-music',
+      category: 'Music & Entertainment',
+      isEducational: true,
+      isTrending: false,
+      durationSec: 466,
+      durationText: '07:46',
+      resolutionLabel: '720p HD',
+      viewsText: '760K demo views',
+      viewsNum: 760000,
+      uploadDateText: 'Wikimedia Commons (CC BY-SA 4.0)',
+      uploadDaysAgo: 8,
+      thumbnail: 'assets/thumbnails/wiki_piano.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/07/D_major_Sonata_-_Beethoven%2C_Piano_teacher_JMC%2C_Han.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY-SA 4.0)',
+      tags: ['piano', 'classical', 'beethoven', 'music', 'study'],
+      description: 'Complete solo grand piano rendition of Beethoven’s D Major Sonata—ideal for focused study or relaxed listening.',
+      chapters: [{ time: 0, label: 'First Movement' }, { time: 220, label: 'Expressive Adagio' }],
+      transcript: [{ time: 0, text: 'Solo acoustic piano performance in D major.' }],
+      assistant: makeAssistant('Classical solo piano performance great for calm deep-work backgrounds.', ['Composed in D Major with bright harmonic resonance.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-synth',
+      title: 'SYNSPECIES — Generative Audiovisual Electronic Music',
+      channelId: 'ch-music',
+      category: 'Music & Entertainment',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 79,
+      durationText: '01:19',
+      resolutionLabel: '2160p 4K',
+      viewsText: '890K demo views',
+      viewsNum: 890000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 4,
+      thumbnail: 'assets/thumbnails/wiki_synth.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/SYNSPECIES_by_El%C3%ADas_Merino_and_Tadej_Droljc.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Elías Merino & Tadej Droljc (CC BY 3.0)',
+      tags: ['electronic', 'synthesizer', 'audiovisual', 'music', '4k'],
+      description: 'Audio-reactive 4K audiovisual synthesis where real-time sound frequency spectra drive generative 3D geometry.',
+      chapters: [{ time: 0, label: 'Harmonic Resonance' }],
+      transcript: [{ time: 0, text: 'Real-time audio synthesis coupled directly with procedural 3D visual shaders.' }],
+      assistant: makeAssistant('4K generative audiovisual performance pairing electronic sound with real-time graphics.', ['Demonstrates procedural audio-visual coupling.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-openarena',
+      title: 'OpenArena 0.8.8 — Open-Source Arena FPS Gameplay',
+      channelId: 'ch-gaming',
+      category: 'Gaming',
+      isEducational: false,
+      isTrending: true,
+      durationSec: 99,
+      durationText: '01:39',
+      resolutionLabel: '540p SD',
+      viewsText: '610K demo views',
+      viewsNum: 610000,
+      uploadDateText: 'OpenArena (GPLv3)',
+      uploadDaysAgo: 6,
+      thumbnail: 'assets/thumbnails/wiki_openarena.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/60/OpenArena_0.8.8_gameplay.webm',
+      sourceType: 'html5-remote',
+      attribution: 'OpenArena Project / Wikimedia Commons (GPLv3)',
+      tags: ['gaming', 'fps', 'openarena', 'open source', 'gameplay'],
+      description: 'Fast-paced open-source arena shooter gameplay built on the ioquake3 engine.',
+      chapters: [{ time: 0, label: 'Arena Match Highlights' }],
+      transcript: [{ time: 0, text: 'OpenArena showcases open-source game engines, strafe-jumping physics, and low-latency netcode.' }],
+      assistant: makeAssistant('Open-source arena FPS gameplay powered by ioquake3.', ['Released under GPLv3 open-source license.'], [], [], [], []),
+      defaultComments: []
+    },
+    {
+      id: 'ytx-wiki-arcade',
+      title: 'Retro Arcade Cabinets & Classic Pixel Gaming',
+      channelId: 'ch-gaming',
+      category: 'Gaming',
+      isEducational: false,
+      isTrending: false,
+      durationSec: 35,
+      durationText: '00:35',
+      resolutionLabel: '1080p Square',
+      viewsText: '420K demo views',
+      viewsNum: 420000,
+      uploadDateText: 'Wikimedia Commons (CC BY 3.0)',
+      uploadDaysAgo: 9,
+      thumbnail: 'assets/thumbnails/wiki_arcade.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Keep_calm%2C_play_arcades_%28i_aONx-u4-g%29_IO_Interactive_%28UC3weMspMB9NQ8rn_G75yeSg%29_2022-07-06_%281657098096%29.webm',
+      sourceType: 'html5-remote',
+      attribution: 'Wikimedia Commons (CC BY 3.0)',
+      tags: ['gaming', 'arcade', 'retro', 'pixel'],
+      description: 'Vibrant neon arcade cabinet showcase celebrating classic coin-op game design.',
+      chapters: [{ time: 0, label: 'Arcade Showcase' }],
+      transcript: [{ time: 0, text: 'Classic arcade cabinets shaped early interactive UI and responsive feedback loops.' }],
+      assistant: makeAssistant('Retro arcade gaming showcase.', ['Celebrates classic arcade ergonomics and CRT aesthetics.'], [], [], [], []),
+      defaultComments: []
+    }
+  ];
+
+  /* Real Vertical / Short-Form Clips (1080x1920 Portrait & Short Clips) */
+  const SHORTS = [
+    {
+      id: 'sh-01',
+      title: 'Astrophysics: Observing the Universe (Vertical)',
+      channelId: 'ch-nasa',
+      durationSec: 90,
+      thumbnail: 'assets/thumbnails/short_astro.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/85/Astrophysics-_Observing_the_Universe_Vertical_Video_%28SVS14799_-_14819_NICER_QPE_Vertical%29.webm',
+      attribution: 'NASA SVS (1080x1920 Vertical • Public Domain)'
+    },
+    {
+      id: 'sh-02',
+      title: 'Saharan Dust Traversing the Atlantic (Vertical)',
+      channelId: 'ch-science',
+      durationSec: 16,
+      thumbnail: 'assets/thumbnails/short_sahara.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Multi-Day_Timelapse_of_Saharan_Dust_Traversing_the_Atlantic_%28CIRA_2024-06-26_-_nolabels_portrait%29.webm',
+      attribution: 'NOAA / CIRA (1080x1920 Vertical • Public Domain)'
+    },
+    {
+      id: 'sh-03',
+      title: 'Cultural Masquerade Festival Clip (Vertical)',
+      channelId: 'ch-travel',
+      durationSec: 60,
+      thumbnail: 'assets/thumbnails/short_culture.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/13/Video_clip_of_Masquerades_of_Akwa_Ibom_State.webm',
+      attribution: 'Wikimedia Commons (1080x1920 Vertical • CC BY-SA 4.0)'
+    },
+    {
+      id: 'sh-04',
+      title: 'Cobalt VTOL Drone Vertical Takeoff',
+      channelId: 'ch-mit',
+      durationSec: 18,
+      thumbnail: 'assets/thumbnails/short_vtol.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Armed_Cobalt_110_G-VTOL_Drone.webm',
+      attribution: 'Wikimedia Commons (CC BY-SA 4.0)'
+    },
+    {
+      id: 'sh-05',
+      title: 'Iceland Aurora Borealis Quick Pass',
+      channelId: 'ch-nature',
+      durationSec: 9,
+      thumbnail: 'assets/thumbnails/short_aurora.svg',
+      videoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm',
+      attribution: 'Wikimedia Commons (CC BY 4.0)'
+    }
+  ];
+
+  const MOODS = [
+    { id: 'curious', label: 'Curious', icon: 'compass', desc: 'Space telescopes, black holes & deep science', categories: ['Science & Space', 'Programming & Education'], tags: ['space', 'physics', 'dna', 'math'] },
+    { id: 'productive', label: 'Productive', icon: 'code-2', desc: 'Algorithms, math & focused piano', categories: ['Programming & Education', 'Technology'], tags: ['algorithms', 'fourier', 'piano', 'bfs'] },
+    { id: 'relaxed', label: 'Relaxed', icon: 'sunset', desc: 'Waterfalls, coral reefs & auroras', categories: ['Travel & Nature', 'Music & Entertainment'], tags: ['nature', 'waterfall', 'aurora', 'piano'] },
+    { id: 'motivated', label: 'Motivated', icon: 'rocket', desc: 'Mars landings, Apollo 11 & engineering feats', categories: ['Science & Space', 'Technology'], tags: ['mars', 'apollo 11', 'jwst', 'vtol'] },
+    { id: 'adventurous', label: 'Adventurous', icon: 'mountain', desc: '4K Italy travel, FPV drift & wildlife', categories: ['Travel & Nature', 'Technology'], tags: ['italy', 'fpv', 'wildlife', 'ocean'] },
+    { id: 'entertained', label: 'Entertained', icon: 'film', desc: 'Blender Open Movies, gaming & audiovisual art', categories: ['Cinematic Films', 'Gaming', 'Music & Entertainment'], tags: ['blender', 'gaming', 'arcade', 'electronic'] }
+  ];
+
+  const LEARNING_COURSES = [
+    {
+      id: 'lc-dsa',
+      track: 'Data Structures & Algorithms',
+      title: 'Visual Sorting & Graph Traversal',
+      level: 'Core CS',
+      summary: 'Build visual intuition for O(n log n) sorting, Radix Sort, and BFS shortest-path waves.',
+      lessons: [
+        { id: 'l-dsa-1', title: '15 Sorting Algorithms Visualized', videoId: 'ytx-prog-1' },
+        { id: 'l-dsa-2', title: 'Breadth-First Search Wavefront', videoId: 'ytx-wiki-bfs' }
+      ],
+      quiz: [
+        { question: 'Which data structure powers Breadth-First Search?', options: ['Stack', 'FIFO Queue', 'Priority Heap', 'Hash Set'], correct: 1 },
+        { question: 'Which sorting algorithm guarantees O(n log n) worst-case time?', options: ['Bubble Sort', 'MergeSort', 'Insertion Sort', 'Bogo Sort'], correct: 1 }
+      ],
+      flashcards: [
+        { front: 'BFS Shortest Path Guarantee', back: 'Optimal on unweighted graphs' },
+        { front: 'Selection Sort Complexity', back: 'O(n^2) comparisons' }
+      ]
+    },
+    {
+      id: 'lc-math',
+      track: 'Mathematics',
+      title: 'Fourier Analysis & Signal Geometry',
+      level: 'Intermediate',
+      summary: 'Understand complex exponentials, rotating phasors, and wave compounding.',
+      lessons: [
+        { id: 'l-m-1', title: 'Complex Fourier Epicycles', videoId: 'ytx-wiki-fourier' },
+        { id: 'l-m-2', title: 'Coherent Wave Superposition', videoId: 'ytx-wiki-wave' }
+      ],
+      quiz: [
+        { question: 'What happens as you include more harmonics in a Fourier series?', options: ['Curve diverges', 'Approximation sharpens around edges', 'Frequency drops to zero', 'Amplitude vanishes'], correct: 1 }
+      ],
+      flashcards: [
+        { front: 'Euler Identity Base', back: 'e^(i*theta) = cos(theta) + i*sin(theta)' }
+      ]
+    },
+    {
+      id: 'lc-sci',
+      track: 'Science',
+      title: 'Orbital Earth, Solar Physics & Genetics',
+      level: 'Foundational',
+      summary: 'Explore ISS Earth observations, solar corona dynamics, black hole simulations, and DNA replication.',
+      lessons: [
+        { id: 'l-sci-1', title: 'Earth Views from ISS', videoId: 'ytx-nasa-iss' },
+        { id: 'l-sci-2', title: 'SDO Solar Corona Observations', videoId: 'ytx-nasa-sdo' },
+        { id: 'l-sci-3', title: 'DNA Replication in 3D', videoId: 'ytx-wiki-dna' }
+      ],
+      quiz: [
+        { question: 'Which enzyme unzips the DNA double helix during replication?', options: ['Amylase', 'Helicase', 'Pepsin', 'Catalase'], correct: 1 }
+      ],
+      flashcards: [
+        { front: 'ISS Orbital Period', back: '~92 minutes (~16 orbits/day)' }
+      ]
+    },
+    {
+      id: 'lc-tech',
+      track: 'Technology & AI',
+      title: 'Space Telescopes, Autonomous Drones & Robotics',
+      level: 'Applied Engineering',
+      summary: 'Examine precision aerospace engineering, VTOL flight control, and simulation.',
+      lessons: [
+        { id: 'l-t-1', title: 'JWST Mirror Engineering', videoId: 'ytx-nasa-jwst' },
+        { id: 'l-t-2', title: 'Mars Perseverance EDL', videoId: 'ytx-nasa-mars' },
+        { id: 'l-t-3', title: 'VTOL Autonomous Drone', videoId: 'ytx-wiki-vtol' }
+      ],
+      quiz: [
+        { question: 'Where does the James Webb Space Telescope orbit?', options: ['Low Earth Orbit', 'Sun-Earth L2', 'Lunar Surface', 'Mars Orbit'], correct: 1 }
+      ],
+      flashcards: [
+        { front: 'VTOL Meaning', back: 'Vertical Take-Off and Landing' }
+      ]
+    },
+    {
+      id: 'lc-web',
+      track: 'Web Development & Python',
+      title: 'Frontend Media Engineering & Open Algorithms',
+      level: 'Project Track',
+      summary: 'Connect HTML5 video APIs, IndexedDB storage, and algorithmic problem solving.',
+      lessons: [
+        { id: 'l-w-1', title: 'Sorting Algorithms in Python & JS', videoId: 'ytx-prog-1' },
+        { id: 'l-w-2', title: 'Grid Pathfinding (BFS)', videoId: 'ytx-wiki-bfs' }
+      ],
+      quiz: [
+        { question: 'Which browser API stores large binary video uploads locally?', options: ['Cookies', 'IndexedDB', 'document.title', 'URL hash'], correct: 1 }
+      ],
+      flashcards: [
+        { front: 'HTML5 Video Speed Property', back: 'videoElement.playbackRate' }
+      ]
+    }
+  ];
+
+  const DEMO_WELLBEING = {
+    weeklyMinutes: [18, 26, 21, 35, 30, 15, 12],
+    educationalMinutes: 112,
+    entertainmentMinutes: 45,
+    categoryMinutes: {
+      'Science & Space': 58,
+      'Programming & Education': 44,
+      'Cinematic Films': 25,
+      'Travel & Nature': 18,
+      Technology: 12
+    }
+  };
+
+  return {
+    CATEGORIES,
+    CHANNELS,
+    VIDEOS,
+    SHORTS,
+    MOODS,
+    LEARNING_COURSES,
+    DEMO_WELLBEING
+  };
+})();

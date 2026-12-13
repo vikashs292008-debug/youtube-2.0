@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg_wiki_synth" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#030305"/></linearGradient>
+    <radialGradient id="gl_wiki_synth" cx="0.78" cy="0.38" r="0.6"><stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/><stop offset="100%" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg_wiki_synth)"/>
+  <rect width="1280" height="720" fill="url(#gl_wiki_synth)"/>
+  <circle cx="972" cy="302" r="172" fill="none" stroke="#ec4899" stroke-width="3" stroke-opacity="0.35"/>
+  <rect x="64" y="187" width="210" height="36" rx="18" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899" stroke-opacity="0.55"/>
+  <text x="169" y="211" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="800" fill="#ec4899">4K ELECTRONIC</text>
+  <text x="64" y="316" font-family="Inter,sans-serif" font-size="56" font-weight="800" fill="#ffffff">SYNSPECIES Audiovisual Synthesis</text>
+  <text x="64" y="380" font-family="Inter,sans-serif" font-size="56" font-weight="800" fill="#cbd5e1"></text>
+  <rect x="64" y="412" width="88" height="6" rx="3" fill="#ec4899"/>
+</svg>

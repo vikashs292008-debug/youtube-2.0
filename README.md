@@ -4,6 +4,13 @@
 
 ---
 
+## Live Link
+
+> [!TIP]
+> **Live App:** [https://youtube-20-iota.vercel.app](https://youtube-20-iota.vercel.app)
+
+---
+
 ## 1. Project Introduction
 
 **YouTube X (Beyond Watching)** is a frontend-only, next-generation video streaming, active-learning, and digital wellbeing web application built for a college Responsive Web Design demonstration. It runs directly in the browser via **VS Code Live Server** with zero backend servers, API keys, or `npm` build steps.
